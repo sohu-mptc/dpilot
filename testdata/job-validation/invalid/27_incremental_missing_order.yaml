@@ -1,0 +1,20 @@
+# 预期：配置了 incremental_field 时，incremental_order 也必须配置
+source:
+  type: mysql
+  ip: 10.23.192.124
+  port: 3307
+  username: dpilot
+  password: dpilot123
+
+sink:
+  type: postgres
+  ip: 10.23.192.124
+  port: 5433
+  username: dpilot
+  password: dpilot123
+
+transforms:
+  - source_table: users.scores_9021
+    sink_table: users.scores_9021
+    projection: "id, score"
+    incremental_field: id

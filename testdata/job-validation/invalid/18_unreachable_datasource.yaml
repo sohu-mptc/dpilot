@@ -1,0 +1,21 @@
+# 预期：datasource_unreachable(source/sink)
+source:
+  type: mysql
+  ip: 127.0.0.1
+  port: 65001
+  username: dpilot
+  password: dpilot123
+
+sink:
+  type: postgres
+  ip: 127.0.0.1
+  port: 65002
+  username: dpilot
+  password: dpilot123
+
+transforms:
+  - source_table: users.scores_9021
+    sink_table: users.scores_9021
+    projection: "id, score"
+    incremental_field: id
+

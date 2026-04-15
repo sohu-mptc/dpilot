@@ -1,0 +1,21 @@
+# 预期：transform_projection_required
+source:
+  type: mysql
+  ip: 10.23.192.124
+  port: 3307
+  username: dpilot
+  password: dpilot123
+
+sink:
+  type: postgres
+  ip: 10.23.192.124
+  port: 5433
+  username: dpilot
+  password: dpilot123
+
+transforms:
+  - source_table: users.scores_9021
+    sink_table: users.scores_9021
+    projection: ""
+    incremental_field: id
+

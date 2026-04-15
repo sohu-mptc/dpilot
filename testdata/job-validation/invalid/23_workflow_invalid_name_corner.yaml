@@ -1,0 +1,26 @@
+# 预期：按文档应报函数名格式错误；当前实现只校验非空
+source:
+  type: mysql
+  ip: 10.23.192.124
+  port: 3307
+  username: dpilot
+  password: dpilot123
+
+sink:
+  type: postgres
+  ip: 10.23.192.124
+  port: 5433
+  username: dpilot
+  password: dpilot123
+
+transforms:
+  - source_table: users.scores_9021
+    sink_table: users.scores_9021
+    projection: "*, math-add(score) as score"
+    incremental_field: id
+
+workflow_functions:
+  - name: math-add
+    platform: dify
+    appid: df5edd35-956d-4c50-920f-61cd1cc144d0
+

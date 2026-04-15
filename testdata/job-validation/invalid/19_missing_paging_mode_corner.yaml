@@ -1,0 +1,21 @@
+# 预期：文档上应视为高风险；当前实现可能不会直接拦截
+source:
+  type: mysql
+  ip: 10.23.192.124
+  port: 3307
+  username: dpilot
+  password: dpilot123
+
+sink:
+  type: postgres
+  ip: 10.23.192.124
+  port: 5433
+  username: dpilot
+  password: dpilot123
+
+transforms:
+  - source_table: users.scores_9021
+    sink_table: users.scores_9021
+    projection: "id, score"
+    description: "既没有 incremental_field，也没有 rownum_order_field"
+

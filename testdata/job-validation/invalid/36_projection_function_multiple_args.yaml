@@ -1,0 +1,27 @@
+# 预期：观察类。文档未明确支持多参数函数调用
+source:
+  type: mysql
+  ip: 10.23.192.124
+  port: 3307
+  username: dpilot
+  password: dpilot123
+
+sink:
+  type: postgres
+  ip: 10.23.192.124
+  port: 5433
+  username: dpilot
+  password: dpilot123
+
+transforms:
+  - source_table: users.scores_9021
+    sink_table: users.scores_9021
+    projection: "math_add_simple(score, bonus) as normalized_score"
+    incremental_field: id
+    incremental_order: ASC
+    description: "projection 使用多参数函数调用"
+
+workflow_functions:
+  - name: math_add_simple
+    platform: dify
+    appid: df5edd35-956d-4c50-920f-61cd1cc144d0

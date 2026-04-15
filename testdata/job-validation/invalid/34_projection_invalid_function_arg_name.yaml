@@ -1,0 +1,27 @@
+# 预期：projection_field_invalid
+source:
+  type: mysql
+  ip: 10.23.192.124
+  port: 3307
+  username: dpilot
+  password: dpilot123
+
+sink:
+  type: postgres
+  ip: 10.23.192.124
+  port: 5433
+  username: dpilot
+  password: dpilot123
+
+transforms:
+  - source_table: users.scores_9021
+    sink_table: users.scores_9021
+    projection: "math_add_simple(user-score) as normalized_score"
+    incremental_field: id
+    incremental_order: ASC
+    description: "projection 中函数参数字段名包含非法字符"
+
+workflow_functions:
+  - name: math_add_simple
+    platform: dify
+    appid: df5edd35-956d-4c50-920f-61cd1cc144d0

@@ -1,0 +1,75 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+!DOCKER.md
+!README.md
+!LICENSE
+!NOTICE
+!docs/**/*.md
+docs/demo/
+docs/node_modules/
+docs/.idea/
+
+# GitHub
+.github/
+
+# Project files
+CLAUDE.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+SECURITY.md
+ROADMAP.md
+START_HERE.md
+QUICK_REFERENCE.md
+PACKAGING_*.md
+
+# Temporary files
+coscli.log
+commit.sh
+
+# Build artifacts
+build/
+dist/
+server/dpilot
+server/cover.out
+server/bin/
+server/release/
+web/dist/
+web/build/
+
+# Dependencies
+docs/node_modules/
+web/node_modules/
+
+# Logs
+*.log
+server/log/
+log/
+
+# Environment files
+.env
+.env.local
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test files
+**/*_test.go
+server/cmd/caserunner/
+
+# Cursor files
+.cursor/
+.claude/
+dev-docs/

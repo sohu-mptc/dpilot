@@ -1,0 +1,26 @@
+# 预期：n8n_platform_url_not_configured（启动阶段）
+source:
+  type: mysql
+  ip: 10.23.192.124
+  port: 3307
+  username: dpilot
+  password: dpilot123
+
+sink:
+  type: postgres
+  ip: 10.23.192.124
+  port: 5433
+  username: dpilot
+  password: dpilot123
+
+transforms:
+  - source_table: users.scores_9021
+    sink_table: users.scores_9021
+    projection: "id, score_by_n8n(score) as score_analysis"
+    incremental_field: id
+
+workflow_functions:
+  - name: score_by_n8n
+    platform: n8n
+    appid: /webhook/score-analysis-start
+

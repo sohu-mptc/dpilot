@@ -1,0 +1,11 @@
+variables:
+    APP_NAME: 'ailab-dpilot-docs'
+    APP_VERSION: '1'
+    APP_OWNER_EMAIL: 'jiaqitian@sohu-inc.com'
+    MANUAL_REVIEW: 'false'
+
+include:
+    project: 'devops/ci-templates'
+    file:
+        - '/maven/gitlab-ci-template.yml'
+    ref: master

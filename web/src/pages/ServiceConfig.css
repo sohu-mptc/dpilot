@@ -1,0 +1,192 @@
+.service-config {
+  padding: 0;
+  min-height: 100%;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-header {
+  margin-bottom: 28px;
+  padding: 28px 32px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-blue));
+}
+
+.page-header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+.config-tabs {
+  background: var(--bg-card);
+  padding: 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.config-tabs :global(.ant-tabs-nav) {
+  background: var(--bg-tertiary);
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.config-tabs :global(.ant-tabs-nav-list) {
+  padding-left: 0;
+}
+
+.config-tabs :global(.ant-tabs-tab) {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 20px 24px;
+  color: var(--text-muted);
+}
+
+.first-tab {
+  margin-left: 0;
+}
+
+.config-tabs :global(.ant-tabs-tab:hover) {
+  color: var(--accent-cyan);
+}
+
+.config-tabs :global(.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn) {
+  color: var(--accent-cyan);
+}
+
+.config-tabs :global(.ant-tabs-ink-bar) {
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+  height: 3px;
+}
+
+.config-tabs :global(.ant-tabs-content-holder) {
+  padding: 32px;
+}
+
+.config-form {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.config-card {
+  margin-bottom: 28px;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.config-card .ant-card-head {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+  color: var(--text-primary);
+  border-radius: 0;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 24px;
+}
+
+.config-card .ant-card-head-title {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 18px 0;
+}
+
+.config-card .ant-card-body {
+  padding: 24px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-color);
+}
+
+.form-actions :global(.ant-btn-primary) {
+  background: linear-gradient(135deg, var(--accent-cyan-dim) 0%, var(--accent-blue) 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  height: 48px;
+  padding: 0 48px;
+  border-radius: var(--radius-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-actions :global(.ant-btn-primary:hover) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 240, 255, 0.3);
+}
+
+/* Form inputs */
+.config-form :global(.ant-form-item-label > label) {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.config-form :global(.ant-input),
+.config-form :global(.ant-input-password) {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  transition: all 0.3s;
+}
+
+.config-form :global(.ant-input:hover),
+.config-form :global(.ant-input-password:hover) {
+  border-color: var(--border-light);
+}
+
+.config-form :global(.ant-input:focus),
+.config-form :global(.ant-input-password:focus) {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.1);
+  background: var(--bg-hover);
+}
+
+.config-form :global(.ant-input::placeholder) {
+  color: var(--text-muted);
+}

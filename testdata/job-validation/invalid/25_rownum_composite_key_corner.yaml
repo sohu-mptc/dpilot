@@ -1,0 +1,21 @@
+# 预期：文档写明可支持字段组合；当前实现只接受单个标识符
+source:
+  type: mysql
+  ip: 10.23.192.124
+  port: 3307
+  username: dpilot
+  password: dpilot123
+
+sink:
+  type: postgres
+  ip: 10.23.192.124
+  port: 5433
+  username: dpilot
+  password: dpilot123
+
+transforms:
+  - source_table: users.scores_9021
+    sink_table: users.scores_9021
+    projection: "id, score"
+    rownum_order_field: "biz_date,id"
+

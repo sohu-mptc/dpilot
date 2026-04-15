@@ -1,0 +1,29 @@
+# 预期：同名函数定义冲突；当前实现可能以后者覆盖前者
+source:
+  type: mysql
+  ip: 10.23.192.124
+  port: 3307
+  username: dpilot
+  password: dpilot123
+
+sink:
+  type: postgres
+  ip: 10.23.192.124
+  port: 5433
+  username: dpilot
+  password: dpilot123
+
+transforms:
+  - source_table: users.scores_9021
+    sink_table: users.scores_9021
+    projection: "*, math_add_simple(score) as score"
+    incremental_field: id
+
+workflow_functions:
+  - name: math_add_simple
+    platform: dify
+    appid: dify-app-1
+  - name: math_add_simple
+    platform: n8n
+    appid: /webhook/duplicate-name
+

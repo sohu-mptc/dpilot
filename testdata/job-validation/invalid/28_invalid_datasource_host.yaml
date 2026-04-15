@@ -1,0 +1,21 @@
+# 预期：source/sink 的 ip 或 hostname 格式非法时应在创建阶段直接拦截
+source:
+  type: mysql
+  ip: bad host!
+  port: 3307
+  username: dpilot
+  password: dpilot123
+
+sink:
+  type: postgres
+  ip: _invalid_host_
+  port: 5433
+  username: dpilot
+  password: dpilot123
+
+transforms:
+  - source_table: users.scores_9021
+    sink_table: users.scores_9021
+    projection: "id, score"
+    incremental_field: id
+    incremental_order: ASC

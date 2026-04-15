@@ -1,0 +1,12 @@
+{
+  "log_dir": "log",
+  "log_file_max_size": 4,
+  "logtostderr": false,
+  "alsologtostderr": false,
+  "stderrthreshold": "FATAL",
+  "add_dir_header": false,
+  "skip_headers": false,
+  "skip_log_headers": true,
+  "log_backtrace_at": "",
+  "v": 3
+}

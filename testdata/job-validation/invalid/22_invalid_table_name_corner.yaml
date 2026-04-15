@@ -1,0 +1,21 @@
+# 预期：按文档应报 SQL 标识符错误；当前实现未严格校验表名格式
+source:
+  type: mysql
+  ip: 10.23.192.124
+  port: 3307
+  username: dpilot
+  password: dpilot123
+
+sink:
+  type: postgres
+  ip: 10.23.192.124
+  port: 5433
+  username: dpilot
+  password: dpilot123
+
+transforms:
+  - source_table: users.bad-table
+    sink_table: users.target table
+    projection: "id, score"
+    incremental_field: id
+

@@ -1,0 +1,86 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.out
+bin/
+/dpilot
+/server/dpilot
+/server/bin/dpilot
+/server/case_runner
+
+# Test binary, built with `go test -c`
+*.test
+
+# Playwright test results
+web/test-results/
+
+# Go workspace
+go.work
+
+# Dependency directories
+server/vendor/
+/vendor/
+web/node_modules/
+docs/node_modules/
+
+# Go coverage
+cover.out
+cover.html
+
+# Node
+web/dist/
+web/.vite/
+dist/
+build/
+.next/
+docs/node_modules/
+docs/docs/.vitepress/cache/
+docs/docs/.vitepress/dist/
+
+# IDE
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+__pycache__/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+coscli.log
+coscli_output
+server/log/
+docker/data/
+docker/volumes/
+runtime/
+
+# Environment variables
+.env
+.env.local
+server/.env
+
+# Temporary files
+/server/workflow.json
+/runtime/privkeys/
+/runtime/prerun/*
+curl.sh
+commit.sh
+scripts/.env.demo
+
+# Docker
+docker-compose.override.yaml
+
+# Claude Code & Codex
+CLAUDE.md
+AGENTS.md

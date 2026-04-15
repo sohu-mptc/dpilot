@@ -1,0 +1,92 @@
+# DPilot Docker Compose 配置
+#
+# 构建镜像:
+#   docker build -f docker/server/Dockerfile -t dpilot-server:latest .
+#   docker build -f docker/web/Dockerfile -t dpilot-web:latest .
+# 启动服务:
+#   docker compose -f docker/docker-compose.yaml up -d
+
+services:
+  # PostgreSQL database service
+  postgres:
+    image: postgres:15-alpine
+    container_name: dpilot-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dpilot123456}
+      POSTGRES_DB: postgres
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../server/conf/init.postgres.sql:/docker-entrypoint-initdb.d/init.postgres.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dpilot-network
+    restart: unless-stopped
+
+  # DPilot Server (Go Backend)
+  server:
+    build:
+      context: ..
+      dockerfile: docker/server/Dockerfile
+    image: ${SERVER_IMAGE:-dpilot-server:latest}
+    container_name: dpilot-server
+    environment:
+      # Database configuration
+      DPILOT_DB_TYPE: postgres
+      DPILOT_DB_HOST: postgres
+      DPILOT_DB_PORT: 5432
+      DPILOT_DB_USER: ${POSTGRES_USER:-postgres}
+      DPILOT_DB_PASSWORD: ${POSTGRES_PASSWORD:-dpilot123456}
+      DPILOT_DB_CONNECT_TIMEOUT: 30
+      DPILOT_DB_SSL_MODE: disable
+      # JWT configuration
+      JWT_SECRET: ${JWT_SECRET:-your_jwt_secret_here_change_in_production}
+      JWT_EXPIRE_HOURS: 168
+      # Log configuration
+      LOG_CONFIG_PATH: /app/conf/log_conf.json
+      # Service port
+      HTTP_PORT: 10030
+    ports:
+      - "${SERVER_PORT:-10030}:10030"
+    volumes:
+      - ../server/conf:/app/conf:ro
+      - server_logs:/app/log
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - dpilot-network
+    restart: unless-stopped
+
+  # DPilot Web (React Frontend)
+  web:
+    build:
+      context: ..
+      dockerfile: docker/web/Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+    image: ${WEB_IMAGE:-dpilot-web:latest}
+    container_name: dpilot-web
+    ports:
+      - "${WEB_PORT:-3000}:80"
+    depends_on:
+      - server
+    networks:
+      - dpilot-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+  server_logs:
+    driver: local
+
+networks:
+  dpilot-network:
+    driver: bridge

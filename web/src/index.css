@@ -1,0 +1,488 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ==================== Dark Theme Variables ==================== */
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-tertiary: #1a1a25;
+  --bg-card: #16161f;
+  --bg-hover: #1e1e2a;
+
+  --border-color: #2a2a3a;
+  --border-light: #3a3a4a;
+
+  --text-primary: #f0f0f5;
+  --text-secondary: #a0a0b5;
+  --text-muted: #6a6a80;
+
+  --accent-cyan: #00f0ff;
+  --accent-cyan-dim: #00b8c4;
+  --accent-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+
+  --shadow-glow: 0 0 30px rgba(0, 240, 255, 0.15);
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.4);
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Monaco, Consolas, monospace;
+}
+
+/* ==================== Light Theme Variables ==================== */
+body.theme-light {
+  --bg-primary: #f5f7fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f9fafb;
+  --bg-card: #ffffff;
+  --bg-hover: #f3f4f6;
+
+  --border-color: #e5e7eb;
+  --border-light: #d1d5db;
+
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+
+  --accent-cyan: #00b8c4;
+  --accent-cyan-dim: #0891b2;
+  --accent-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+
+  --shadow-glow: 0 0 30px rgba(0, 184, 196, 0.15);
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.08);
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Monaco, Consolas, monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-primary);
+}
+
+body {
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Background decorations - only show in dark mode */
+body.theme-dark::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(0, 240, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.theme-dark::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+code {
+  font-family: var(--font-mono);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-light);
+}
+
+/* ==================== Global Ant Design overrides ==================== */
+.ant-card {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+.ant-card .ant-card-head {
+  border-bottom-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.ant-card .ant-card-head-title {
+  color: var(--text-primary);
+}
+
+.ant-input,
+.ant-input-password,
+.ant-input-number,
+.ant-select-selector,
+.ant-picker,
+.ant-cascader-picker,
+.ant-mentions,
+.ant-transfer-list {
+  background: var(--bg-tertiary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-input:hover,
+.ant-input-password:hover,
+.ant-input-number:hover,
+.ant-select-selector:hover,
+.ant-picker:hover,
+.ant-cascader-picker:hover,
+.ant-mentions:hover {
+  border-color: var(--border-light) !important;
+}
+
+.ant-input:focus,
+.ant-input-password:focus,
+.ant-input-number:focus,
+.ant-select-focused .ant-select-selector,
+.ant-picker-focused,
+.ant-cascader-picker-focused,
+.ant-mentions-focused {
+  border-color: var(--accent-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(0, 184, 196, 0.1) !important;
+  background: var(--bg-hover) !important;
+}
+
+.ant-input::placeholder,
+.ant-select-selection-placeholder {
+  color: var(--text-muted) !important;
+}
+
+.ant-select-dropdown,
+.ant-picker-dropdown,
+.ant-cascader-dropdown,
+.ant-dropdown-menu,
+.ant-popover-inner {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Tooltip uses its own default styling for better contrast */
+.ant-tooltip-inner {
+  border-color: transparent !important;
+}
+
+/* Stronger selector for light theme tooltip text */
+html body.theme-light .ant-tooltip .ant-tooltip-inner {
+  color: #6b7280 !important;
+  background-color: #ffffff !important;
+}
+
+html body.theme-light .ant-tooltip .ant-tooltip-arrow-content {
+  background-color: #ffffff !important;
+}
+
+.ant-select-item,
+.ant-picker-cell,
+.ant-dropdown-menu-item,
+.ant-cascader-menu {
+  color: var(--text-secondary) !important;
+}
+
+.ant-select-item-option-selected,
+.ant-picker-cell-selected,
+.ant-dropdown-menu-item-selected {
+  background: rgba(0, 184, 196, 0.1) !important;
+  color: var(--accent-cyan) !important;
+}
+
+.ant-select-item-option-active,
+.ant-picker-cell-in-view.ant-picker-cell-today .ant-picker-cell-inner::before,
+.ant-dropdown-menu-item:hover,
+.ant-dropdown-menu-submenu-title:hover {
+  background: var(--bg-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-popover-arrow::before,
+.ant-popover-arrow::after {
+  background: var(--bg-secondary) !important;
+}
+
+.ant-divider {
+  border-color: var(--border-color);
+}
+
+.ant-form-item-label > label {
+  color: var(--text-secondary) !important;
+}
+
+.ant-btn-default {
+  background: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+.ant-btn-default:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.ant-btn-primary {
+  background: linear-gradient(135deg, var(--accent-cyan-dim) 0%, var(--accent-blue) 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 184, 196, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ant-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 184, 196, 0.3);
+}
+
+.ant-modal-footer {
+  border-top-color: var(--border-color);
+}
+
+.ant-drawer-header,
+.ant-drawer-body,
+.ant-drawer-footer {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+.ant-drawer-title {
+  color: var(--text-primary);
+}
+
+.ant-drawer-close {
+  color: var(--text-muted);
+}
+
+.ant-alert {
+  background: var(--bg-tertiary);
+  border-color: var(--border-color);
+}
+
+.ant-alert-message {
+  color: var(--text-primary);
+}
+
+.ant-alert-description {
+  color: var(--text-secondary);
+}
+
+.ant-tag {
+  background: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+.ant-statistic-title {
+  color: var(--text-muted);
+}
+
+.ant-statistic-content {
+  color: var(--text-primary);
+}
+
+.ant-table-wrapper {
+  background: transparent;
+}
+
+.ant-spin-nested-loading > div > .ant-spin-container::after {
+  background: var(--bg-primary);
+}
+
+.ant-spin-dot-item {
+  background-color: var(--accent-cyan);
+}
+
+.ant-breadcrumb a {
+  color: var(--text-muted);
+}
+
+.ant-breadcrumb a:hover {
+  color: var(--accent-cyan);
+}
+
+.ant-breadcrumb-link > .anticon + span {
+  color: var(--text-muted);
+}
+
+.ant-pagination-prev button,
+.ant-pagination-next button,
+.ant-pagination-item {
+  background: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+.ant-pagination-prev button:hover,
+.ant-pagination-next button:hover,
+.ant-pagination-item:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.ant-pagination-item-active {
+  background: linear-gradient(135deg, var(--accent-cyan-dim) 0%, var(--accent-blue) 100%);
+  border-color: transparent;
+}
+
+.ant-pagination-item-active a {
+  color: white;
+}
+
+.ant-pagination-item-active:hover a {
+  color: white;
+}
+
+.ant-pagination-jump-prev .ant-pagination-item-container .ant-pagination-item-link-icon,
+.ant-pagination-jump-next .ant-pagination-item-container .ant-pagination-item-link-icon {
+  color: var(--accent-cyan);
+}
+
+.ant-tabs-tab {
+  color: var(--text-muted);
+}
+
+.ant-tabs-tab:hover {
+  color: var(--accent-cyan);
+}
+
+.ant-tabs-tab.ant-tabs-tab-active {
+  color: var(--accent-cyan);
+}
+
+.ant-tabs-ink-bar {
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+}
+
+.ant-tabs-nav::before {
+  border-color: var(--border-color);
+}
+
+.ant-message-notice-content {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+.ant-notification-notice {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.ant-notification-notice-message {
+  color: var(--text-primary);
+}
+
+.ant-notification-notice-description {
+  color: var(--text-secondary);
+}
+
+.ant-notification-notice-close {
+  color: var(--text-muted);
+}
+
+.ant-notification-notice-close:hover {
+  color: var(--text-primary);
+}
+
+.ant-progress-text {
+  color: var(--text-secondary);
+}
+
+.ant-progress-bg {
+  background: linear-gradient(90deg, var(--accent-cyan-dim), var(--accent-blue));
+}
+
+.ant-progress-status-success .ant-progress-bg {
+  background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.ant-progress-status-exception .ant-progress-bg {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+/* Tooltip styling for better contrast */
+html body .ant-tooltip .ant-tooltip-inner {
+  color: #ffffff !important;
+}
+
+.ant-popover-title {
+  border-bottom-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.ant-popover-inner-content {
+  color: var(--text-secondary);
+}
+
+/* ==================== Light theme specific tweaks ==================== */
+body.theme-light .ant-btn-primary {
+  box-shadow: 0 4px 15px rgba(0, 184, 196, 0.25);
+}
+
+body.theme-light .ant-btn-primary:hover {
+  box-shadow: 0 8px 25px rgba(0, 184, 196, 0.35);
+}
+
+body.theme-light .ant-input:focus,
+body.theme-light .ant-input-password:focus,
+body.theme-light .ant-input-number:focus,
+body.theme-light .ant-select-focused .ant-select-selector,
+body.theme-light .ant-picker-focused,
+body.theme-light .ant-cascader-picker-focused,
+body.theme-light .ant-mentions-focused {
+  box-shadow: 0 0 0 3px rgba(0, 184, 196, 0.1) !important;
+}

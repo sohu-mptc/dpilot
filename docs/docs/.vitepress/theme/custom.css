@@ -1,0 +1,46 @@
+/* 自定义列表项目符号 */
+.vp-doc ul ul {
+  list-style-type: square;
+}
+
+.vp-doc ul ul ul {
+  list-style-type: circle;
+}
+
+/* 让代码高亮和代码块边界更明显一些 */
+:root {
+  --vp-code-block-bg: #f5f7fb;
+  --vp-code-line-highlight-color: rgba(42, 109, 244, 0.1);
+}
+
+.dark {
+  --vp-code-block-bg: #101828;
+  --vp-code-line-highlight-color: rgba(110, 168, 255, 0.14);
+}
+
+.vp-doc div[class*='language-'] {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.dark .vp-doc div[class*='language-'] {
+  border-color: rgba(148, 163, 184, 0.2);
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.28);
+}
+
+.vp-doc div[class*='language-'] code {
+  font-weight: 500;
+}
+
+.vp-doc :not(pre) > code {
+  background-color: rgba(42, 109, 244, 0.08);
+  border: 1px solid rgba(42, 109, 244, 0.14);
+  border-radius: 6px;
+  padding: 0.18rem 0.38rem;
+}
+
+.dark .vp-doc :not(pre) > code {
+  background-color: rgba(110, 168, 255, 0.12);
+  border-color: rgba(110, 168, 255, 0.22);
+}

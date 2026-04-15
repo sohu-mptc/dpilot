@@ -1,0 +1,12 @@
+*
+!Dockerfile
+!docs/
+!docs/package.json
+!docs/package-lock.json
+!docs/docs/
+!docs/docs/**
+!docs/docs/.vitepress/
+!docs/docs/.vitepress/**
+
+docs/node_modules/
+docs/.idea/

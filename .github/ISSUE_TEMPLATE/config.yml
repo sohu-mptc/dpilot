@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & Discussions
+    url: https://github.com/sohu-mptc/dpilot/discussions
+    about: Please use Discussions for usage questions, design discussions, and general inquiries.
+  - name: Security Vulnerability Report
+    url: https://github.com/sohu-mptc/dpilot/security/advisories/new
+    about: Please do not report security vulnerabilities in public Issues.

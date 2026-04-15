@@ -1,0 +1,272 @@
+.job-management {
+  padding: 0;
+  min-height: 100%;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.job-management .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  padding: 28px 32px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.job-management .page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-blue));
+}
+
+.job-management .page-header::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.job-management .page-header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+.job-management .table-container {
+  margin-top: 0;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+
+.job-management .table-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.3), transparent);
+  z-index: 1;
+}
+
+/* Table styling */
+.table-container :global(.ant-table) {
+  font-size: 14px;
+  background: transparent;
+}
+
+.table-container :global(.ant-table-wrapper) {
+  padding: 8px;
+}
+
+.table-container :global(.ant-table-thead > tr > th) {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border-color);
+  padding: 16px 12px;
+}
+
+.table-container :global(.ant-table-tbody > tr) {
+  transition: all 0.2s ease;
+}
+
+.table-container :global(.ant-table-tbody > tr > td) {
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 12px;
+  color: var(--text-secondary);
+}
+
+.table-container :global(.ant-table-tbody > tr:hover > td) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.table-container :global(.ant-table-tbody > tr:hover) {
+  background: transparent;
+}
+
+/* Pagination */
+.table-container :global(.ant-pagination) {
+  padding: 20px 24px;
+}
+
+.table-container :global(.ant-pagination-item) {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.table-container :global(.ant-pagination-item a) {
+  color: var(--text-secondary);
+}
+
+.table-container :global(.ant-pagination-item:hover) {
+  border-color: var(--accent-cyan);
+}
+
+.table-container :global(.ant-pagination-item:hover a) {
+  color: var(--accent-cyan);
+}
+
+.table-container :global(.ant-pagination-item-active) {
+  background: linear-gradient(135deg, var(--accent-cyan-dim) 0%, var(--accent-blue) 100%);
+  border-color: transparent;
+}
+
+.table-container :global(.ant-pagination-item-active a) {
+  color: white;
+}
+
+.table-container :global(.ant-pagination-prev),
+.table-container :global(.ant-pagination-next) {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.table-container :global(.ant-pagination-prev:hover),
+.table-container :global(.ant-pagination-next:hover) {
+  border-color: var(--accent-cyan);
+}
+
+.table-container :global(.ant-pagination-prev:hover .anticon),
+.table-container :global(.ant-pagination-next:hover .anticon) {
+  color: var(--accent-cyan);
+}
+
+/* Buttons in header */
+.page-header :global(.ant-btn) {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: var(--radius-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header :global(.ant-btn-primary) {
+  background: linear-gradient(135deg, var(--accent-cyan-dim) 0%, var(--accent-blue) 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2);
+}
+
+.page-header :global(.ant-btn-primary:hover) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 240, 255, 0.3);
+}
+
+.page-header :global(.ant-btn-dangerous) {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
+}
+
+.page-header :global(.ant-btn-dangerous:hover) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+}
+
+/* Job detail modal */
+.job-detail .job-info {
+  background: var(--bg-tertiary);
+  padding: 20px;
+  border-radius: var(--radius-md);
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color);
+}
+
+.job-detail .job-info-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.job-detail .job-info-row span {
+  flex: 1;
+}
+
+.job-detail .job-info strong {
+  color: var(--text-primary);
+  margin-right: 8px;
+  font-weight: 600;
+}
+
+/* Tags */
+:global(.ant-tag) {
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 12px;
+  padding: 4px 12px;
+  border: none;
+}
+
+:global(.ant-tag-green) {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+:global(.ant-tag-default) {
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+}
+
+/* Action buttons */
+.table-container :global(.ant-btn-link) {
+  padding: 4px 8px;
+  height: auto;
+  color: var(--accent-cyan-dim);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.table-container :global(.ant-btn-link:hover) {
+  color: var(--accent-cyan);
+  background: rgba(0, 240, 255, 0.1);
+}
+
+.table-container :global(.ant-btn-link-danger) {
+  color: var(--error);
+}
+
+.table-container :global(.ant-btn-link-danger:hover) {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}

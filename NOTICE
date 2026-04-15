@@ -1,0 +1,28 @@
+DPilot
+Copyright 2026 Sohu
+
+This product includes software developed at
+Sohu (https://www.sohu.com/).
+
+## Third-Party Licenses
+
+This project uses the following third-party open source software:
+
+### Go Dependencies
+
+- github.com/gin-gonic/gin - MIT License
+- github.com/golang-jwt/jwt/v5 - MIT License
+- github.com/spf13/cobra - Apache License 2.0
+- github.com/spf13/viper - MIT License
+- k8s.io/klog/v2 - Apache License 2.0
+- And more - see server/go.mod for full list
+
+### JavaScript Dependencies
+
+- React - MIT License
+- Ant Design - MIT License
+- Vite - MIT License
+- And more - see web/package.json for full list
+
+For detailed license information, please refer to the respective
+LICENSE files in each dependency's source code repository.

@@ -1,0 +1,227 @@
+.job-tracking {
+  padding: 0;
+  min-height: 100%;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  padding: 28px 32px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-blue));
+}
+
+.page-header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+.tracking-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  position: relative;
+}
+
+.tracking-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.3), transparent);
+  z-index: 1;
+}
+
+.tracking-card :global(.ant-card-head) {
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 24px;
+}
+
+.tracking-card :global(.ant-card-head-title) {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 20px 0;
+}
+
+.tracking-card :global(.ant-card-body) {
+  padding: 28px 32px;
+}
+
+/* Select styling */
+.tracking-card :global(.ant-select-selector) {
+  background: var(--bg-tertiary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--text-primary) !important;
+}
+
+.tracking-card :global(.ant-select-selector:hover) {
+  border-color: var(--border-light) !important;
+}
+
+.tracking-card :global(.ant-select-focused .ant-select-selector) {
+  border-color: var(--accent-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.1) !important;
+}
+
+.tracking-card :global(.ant-select-dropdown) {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.tracking-card :global(.ant-select-item) {
+  color: var(--text-secondary);
+}
+
+.tracking-card :global(.ant-select-item-option-selected) {
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--accent-cyan);
+}
+
+.tracking-card :global(.ant-select-item-option-active) {
+  background: var(--bg-hover);
+}
+
+/* Buttons */
+.tracking-card :global(.ant-btn-primary) {
+  background: linear-gradient(135deg, var(--accent-cyan-dim) 0%, var(--accent-blue) 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: var(--radius-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tracking-card :global(.ant-btn-primary:hover) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 240, 255, 0.3);
+}
+
+/* Statistics */
+.tracking-card :global(.ant-statistic-title) {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.tracking-card :global(.ant-statistic-content) {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 28px;
+  font-family: var(--font-mono);
+}
+
+.stat-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.stat-card:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Progress bars */
+.tracking-card :global(.ant-progress-bg) {
+  background: linear-gradient(90deg, var(--accent-cyan-dim), var(--accent-blue));
+}
+
+.tracking-card :global(.ant-progress-status-success .ant-progress-bg) {
+  background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.tracking-card :global(.ant-progress-status-exception .ant-progress-bg) {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+.tracking-card :global(.ant-progress-text) {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Table */
+.table-container {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  margin-top: 24px;
+}
+
+.table-container :global(.ant-table) {
+  font-size: 14px;
+  background: transparent;
+}
+
+.table-container :global(.ant-table-thead > tr > th) {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 12px;
+}
+
+.table-container :global(.ant-table-tbody > tr > td) {
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.table-container :global(.ant-table-tbody > tr:hover > td) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}

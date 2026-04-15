@@ -1,0 +1,230 @@
+.user-management {
+  padding: 0;
+  min-height: 100%;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  padding: 28px 32px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-blue));
+}
+
+.page-header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+.current-team-info {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.current-team-name {
+  margin-left: 6px;
+  color: var(--accent-cyan);
+  font-weight: 600;
+  padding: 2px 10px;
+  background: rgba(0, 240, 255, 0.1);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+.table-container {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+
+.table-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.3), transparent);
+  z-index: 1;
+}
+
+/* Table styling */
+.table-container :global(.ant-table) {
+  font-size: 14px;
+  background: transparent;
+}
+
+.table-container :global(.ant-table-wrapper) {
+  padding: 8px;
+}
+
+.table-container :global(.ant-table-thead > tr > th) {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border-color);
+  padding: 16px 12px;
+}
+
+.table-container :global(.ant-table-tbody > tr) {
+  transition: all 0.2s ease;
+}
+
+.table-container :global(.ant-table-tbody > tr > td) {
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 12px;
+  color: var(--text-secondary);
+}
+
+.table-container :global(.ant-table-tbody > tr:hover > td) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Pagination */
+.table-container :global(.ant-pagination) {
+  padding: 20px 24px;
+}
+
+.table-container :global(.ant-pagination-item) {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.table-container :global(.ant-pagination-item a) {
+  color: var(--text-secondary);
+}
+
+.table-container :global(.ant-pagination-item:hover) {
+  border-color: var(--accent-cyan);
+}
+
+.table-container :global(.ant-pagination-item:hover a) {
+  color: var(--accent-cyan);
+}
+
+.table-container :global(.ant-pagination-item-active) {
+  background: linear-gradient(135deg, var(--accent-cyan-dim) 0%, var(--accent-blue) 100%);
+  border-color: transparent;
+}
+
+.table-container :global(.ant-pagination-item-active a) {
+  color: white;
+}
+
+/* Role tags */
+.role-tag {
+  padding: 5px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: none;
+}
+
+.role-admin {
+  background: linear-gradient(135deg, var(--accent-cyan-dim) 0%, var(--accent-blue) 100%);
+  color: white;
+}
+
+.role-user {
+  background: rgba(139, 92, 246, 0.2);
+  color: var(--accent-purple);
+}
+
+/* Buttons */
+.page-header :global(.ant-btn-primary) {
+  background: linear-gradient(135deg, var(--accent-cyan-dim) 0%, var(--accent-blue) 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: var(--radius-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-header :global(.ant-btn-primary:hover) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 240, 255, 0.3);
+}
+
+/* Action buttons */
+.table-container :global(.ant-btn-link) {
+  padding: 4px 8px;
+  height: auto;
+  color: var(--accent-cyan-dim);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.table-container :global(.ant-btn-link:hover) {
+  color: var(--accent-cyan);
+  background: rgba(0, 240, 255, 0.1);
+}
+
+.table-container :global(.ant-btn-link-danger) {
+  color: var(--error);
+}
+
+.table-container :global(.ant-btn-link-danger:hover) {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Team tags */
+.team-tag {
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.team-tag.team-admin {
+  background: linear-gradient(135deg, var(--accent-cyan-dim) 0%, var(--accent-blue) 100%);
+  color: white;
+  border-color: transparent;
+}

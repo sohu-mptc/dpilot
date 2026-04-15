@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: cloud-sample.tencentcloudcr.com/devops-pub/postgres:15-alpine
+    container_name: dpilot-postgres
+    environment:
+      POSTGRES_USER: dpilot
+      POSTGRES_PASSWORD: dpilot123
+      POSTGRES_DB: dpilot
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql2/data
+    restart: unless-stopped
+    networks:
+      - dpilot-network
+
+  mysql:
+    image: cloud-sample.tencentcloudcr.com/devops-pub/mysql:9.5
+    container_name: dpilot-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: dpilot123
+      MYSQL_DATABASE: dpilot
+      MYSQL_USER: dpilot
+      MYSQL_PASSWORD: dpilot123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql2
+    restart: unless-stopped
+    networks:
+      - dpilot-network
+
+volumes:
+  postgres_data:
+  mysql_data:
+
+networks:
+  dpilot-network:
+    driver: bridge

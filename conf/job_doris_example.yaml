@@ -1,0 +1,29 @@
+source:
+  type: doris
+  ip: 10.2.139.119
+  port: 9030
+  username: root
+  password: root123
+
+sink:
+  type: doris
+  ip: 10.2.139.119
+  port: 9030
+  username: root
+  password: root123
+
+transforms:
+  - source_table: users.scores00
+    sink_table: users.scores00_result
+    projection: "name, math_add_simple(score) as score, math_add_one(score) as score1"
+    incremental_field: id
+    incremental_order: ASC
+    description: demo00 with doris
+
+workflow_functions:
+  - name: math_add_simple
+    platform: dify
+    appid: df5edd35-956d-4c50-920f-61cd1cc144d0
+  - name: math_add_one
+    platform: dify
+    appid: 689d8250-c92f-4cec-9baa-7b761091a272
